@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    input {
+        width: 900px;
+        height: 40px;
+        border-radius: 20px;
+        padding: 15px;
+        font-size: 25px;
+    }
+
+    .row {
+        display: flex;
+        gap: 5px;
+    }
+
+    .someth {
+        background-color: skyblue;
+        width: 1010px;
+        height: 40px;
+        border-radius: 20px;
+        padding: 15px;
+        font-size: 25px;
+        justify-content: space-between;
+        display: flex;
+    }
+
+    .delete {
+        width: 40px;
+        height: 40px;
+    }
+
+    .task {
+        background-color: skyblue;
+        width: 1020px;
+        height: 50px;
+        display: flex;
+        padding: 20px;
+        margin-top: 50px;
+        font-size: 25px;
+        justify-content: space-between;
+        border-radius: 30px;
+        align-items: center;
+        color: white;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .style-delete {
+        width: 30px;
+        height: 30px;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <h1>To Do List</h1>
+        <div class="row">
+            <input type="text" placeholder="type something..."><button
+                style="width: 100px; border-radius: 20px; font-size: 20px;">Add</button>
+        </div>
+    </div>
+    <script>
+        let input = document.querySelector("input");
+
+        let btn = document.querySelector("button");
+
+        let container = document.querySelector(".container");
+
+        btn.addEventListener("click", function () {
+
+            if (input.value === '') return;
+
+            const text = input.value;
+
+            const task = document.createElement("div");
+            task.classList.add("task"); // style task 
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = text;  // p text = input.value 
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.classList.add('style-delete') // style delete btn 
+            deleteBtn.classList.add("delete"); // delete
+
+
+            deleteBtn.addEventListener("click", function () {
+
+                task.remove();
+
+            });
+
+            task.appendChild(paragraph);
+
+            task.appendChild(deleteBtn);
+
+            container.appendChild(task);
+
+            input.value = "";
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
+</body>
+
+</html>
